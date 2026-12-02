@@ -140,6 +140,44 @@ button.action{flex:1;padding:10px;border-radius:12px;border:none;font-size:14px;
 .legend-note{color:var(--muted);}
 .closeBtn{margin-top:8px;width:100%;padding:8px;border-radius:10px;border:none;background:rgba(0,0,0,0.06);font-size:13px;cursor:pointer;}
 .home-indicator{width:120px;height:4px;border-radius:2px;background:rgba(0,0,0,0.2);margin:6px auto 2px;}
+/* Hover effects for mouse/pointer devices */
+@media(hover:hover){
+  .iconbtn:hover{background:rgba(0,0,0,0.12);}
+  .cell:not(.lake):hover{filter:brightness(0.93);}
+  .tray-item:hover{background:rgba(0,122,255,0.08);border-color:rgba(0,122,255,0.3);}
+  #randomBtn:hover{background:rgba(0,0,0,0.1);}
+  #startBtn:not(:disabled):hover{background:#0062cc;}
+  .closeBtn:hover{background:rgba(0,0,0,0.1);}
+}
+/* Layout wrappers (neutral on mobile, used for desktop flex) */
+.game-area{display:flex;flex-direction:column;}
+.sidebar{display:flex;flex-direction:column;}
+/* Desktop layout */
+@media(min-width:768px){
+  body{background:var(--bg);padding:0;align-items:flex-start;min-height:100vh;}
+  .phone{width:100%;max-width:1040px;background:transparent;border-radius:0;padding:0;box-shadow:none;}
+  .screen{background:var(--bg);border-radius:0;overflow:visible;padding-bottom:0;}
+  .navbar{padding:20px 36px 16px;border-bottom:1px solid rgba(0,0,0,0.08);}
+  .navbar h1{font-size:26px;}
+  .iconbtn{width:40px;height:40px;}
+  .statusbar{flex-direction:row;justify-content:flex-start;padding:12px 36px;gap:12px;align-items:center;border-bottom:1px solid rgba(0,0,0,0.06);}
+  .msg{text-align:left;min-height:auto;}
+  .game-area{flex-direction:row;gap:28px;padding:24px 36px;align-items:flex-start;}
+  .board-wrap{flex:0 0 auto;padding:0;}
+  .board{grid-template-columns:repeat(10,52px);grid-template-rows:repeat(10,52px);padding:8px;gap:3px;}
+  .cell{width:52px;height:52px;border-radius:8px;}
+  .piece{width:36px;height:44px;}
+  .sidebar{flex:1;min-width:240px;max-width:320px;gap:14px;}
+  #trayWrap{display:flex;flex-direction:column;gap:12px;}
+  .tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;padding:14px;background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,0.1);overflow-x:visible;}
+  .tray-item{min-width:auto;padding:10px 6px;}
+  .tray-item .piece{width:28px;height:34px;}
+  .tray-item span{font-size:12px;}
+  .actions{padding:0;}
+  button.action{padding:14px;font-size:15px;border-radius:14px;}
+  .legend{margin:0;}
+  .home-indicator{display:none;}
+}
 </style>
 </head>
 <body>
@@ -154,17 +192,21 @@ button.action{flex:1;padding:10px;border-radius:12px;border:none;font-size:14px;
       <span class="pill" id="phasePill">Opstellen</span>
       <p class="msg" id="msg"></p>
     </div>
-    <div class="board-wrap"><div class="board" id="board"></div></div>
-    <div id="trayWrap">
-      <div class="tray" id="tray"></div>
-      <div class="actions">
-        <button class="action" id="randomBtn">Willekeurig plaatsen</button>
-        <button class="action" id="startBtn" disabled>Start gevecht</button>
+    <div class="game-area">
+      <div class="board-wrap"><div class="board" id="board"></div></div>
+      <div class="sidebar">
+        <div id="trayWrap">
+          <div class="tray" id="tray"></div>
+          <div class="actions">
+            <button class="action" id="randomBtn">Willekeurig plaatsen</button>
+            <button class="action" id="startBtn" disabled>Start gevecht</button>
+          </div>
+        </div>
+        <div class="legend" id="legend" hidden>
+          <div id="legendRows"></div>
+          <button class="closeBtn" id="legendClose">Sluiten</button>
+        </div>
       </div>
-    </div>
-    <div class="legend" id="legend" hidden>
-      <div id="legendRows"></div>
-      <button class="closeBtn" id="legendClose">Sluiten</button>
     </div>
     <div class="home-indicator"></div>
   </div>
